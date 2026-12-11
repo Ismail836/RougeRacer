@@ -1,0 +1,16 @@
+{
+  "productName": "Rogue Racers",
+  "version": "1.0.0",
+  "platform": "Windows 10 / 11 (64-bit)",
+  "engineVersion": "Unity 6000.0.70f1 LTS",
+  "releaseDate": "2026-12-11",
+  "available": false,
+  "fileName": "RogueRacers_Win64_v1.0.zip",
+  "fileSize": "TBD",
+  "downloadUrl": "./downloads/RogueRacers_Win64_v1.0.zip",
+  "releaseNotes": [
+    "All 4 playable campaign levels (Time Race, Car Race, Car Combat, Final Race)",
+    "Genetic Algorithm racing AI & Behavior Tree combat opponents",
+    "Offline single-player progression & garage upgrade system"
+  ]
+}
