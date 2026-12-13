@@ -11,19 +11,19 @@ const TONE_BADGE = {
 
 export default function AISection() {
   return (
-    <section id="ai-tech" className="bg-carbon border-b border-slate-800/80 py-16 sm:py-20">
+    <section id="ai-tech" className="site-secondary bg-carbon border-b border-slate-800/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 max-w-2xl">
             <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
               <Cpu className="h-4 w-4" />
-              Dual-Layer AI Architecture
+              How opponents work
             </div>
             <h2 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-              Adaptive <span className="text-cyan-400">AI Core</span>
+              Opponent <span className="text-cyan-400">AI</span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-              Unlike static scripted racers, Rogue Racers pairs an evolutionary driving optimizer with a real-time tactical decision tree.
+              A Genetic Algorithm trains opponents to drive the course, and a Behavior Tree chooses their combat actions during each race.
             </p>
           </div>
         </Reveal>

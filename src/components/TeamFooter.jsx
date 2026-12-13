@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 
 export default function TeamFooter() {
   return (
-    <footer id="team" className="bg-[#06080c] py-16">
+    <footer id="team" className="site-secondary team-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -56,10 +56,10 @@ export default function TeamFooter() {
             <img
               src="./assets/rr-logo.jpg"
               alt="Rogue Racers"
-              className="h-8 w-14 rounded border border-slate-800 object-cover"
+              className="race-logo"
             />
             <span className="font-[var(--font-mono)] text-xs text-slate-400">
-              COMSATS University Islamabad, Abbottabad Campus — BS Computer Science
+              COMSATS University Islamabad, Abbottabad Campus — BS Software Engineering
             </span>
           </div>
           <span className="font-[var(--font-mono)] text-xs text-slate-500">

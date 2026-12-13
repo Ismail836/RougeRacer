@@ -1,34 +1,25 @@
 import { useEffect, useState } from 'react';
 
-const SECTION_IDS = ['downloads', 'controls', 'levels', 'ai-tech', 'garage', 'team'];
+const SECTION_IDS = ['levels', 'garage', 'ai-tech', 'downloads', 'controls', 'team'];
 
 export function useActiveSection() {
-  const [activeId, setActiveId] = useState('downloads');
+  const [activeId, setActiveId] = useState('');
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    const updateActive = () => {
-      const scrollY = window.scrollY;
-      setShowBackToTop(scrollY > 480);
-
-      const offset = scrollY + 140;
-      let current = '';
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= offset) {
-          current = id;
-        }
-      }
-      if (current) {
-        setActiveId(current);
-      } else if (scrollY < 320) {
-        setActiveId('');
-      }
-    };
+    function updateActive() {
+      setShowBackToTop(window.scrollY > 480);
+      const current = SECTION_IDS.findLast((id) => document.getElementById(id)?.getBoundingClientRect().top <= 145);
+      setActiveId(current ?? '');
+    }
 
     updateActive();
     window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    window.addEventListener('resize', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
 
   return { activeId, showBackToTop };

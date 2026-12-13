@@ -36,13 +36,13 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
   };
 
   return (
-    <section id="downloads" className="bg-carbon border-b border-slate-800/80 py-16 sm:py-20">
+    <section id="downloads" className="site-secondary release-section border-b border-slate-800/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 max-w-2xl">
             <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
               <Download className="h-4 w-4" />
-              Free Offline PC Distribution
+              Windows release
             </div>
             <h2 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
               Download <span className="text-cyan-400">Rogue Racers</span>
@@ -56,7 +56,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
         {/* Main Release Download Card + Quick Install Guide */}
         <div className="grid gap-6 lg:grid-cols-12">
           <Reveal delay={60} className="lg:col-span-7">
-            <div className="card-3d flex h-full flex-col justify-between rounded-lg border border-cyan-500/35 bg-[#0b1019]/95 p-6 shadow-[0_0_40px_rgba(34,211,238,0.08)] sm:p-8">
+            <div className="card-3d flex h-full flex-col justify-between rounded-lg border border-cyan-500/35 bg-[#0b1019]/95 p-6 sm:p-8">
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
@@ -116,7 +116,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                       target={isExternalUrl ? '_blank' : undefined}
                       rel={isExternalUrl ? 'noopener noreferrer' : undefined}
                       onClick={handleDownloadFeedback}
-                      className="hud-chamfer btn-tactile btn-sheen inline-flex min-h-[48px] items-center gap-2.5 bg-cyan-400 px-7 py-3 font-[var(--font-hud)] text-sm font-extrabold tracking-wider text-slate-950 uppercase shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:bg-cyan-300"
+                      className="race-button"
                     >
                       <Download className="h-4 w-4" />
                       Download Free (.{archiveExt})
@@ -129,7 +129,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                 </div>
 
                 {downloadStarted && (
-                  <div className="animate-toast-pop mt-4 flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
+                  <div role="status" className="animate-toast-pop mt-4 flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>Download started! Once finished, extract the .{archiveExt.toLowerCase()} archive and run {exeName}.</span>
                   </div>
@@ -235,7 +235,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
 
         {/* Controls Reference Strip */}
         <Reveal delay={200}>
-          <div id="controls" className="mt-6 rounded-lg border border-slate-800 bg-[#0b0f17]/90 p-6">
+          <div id="controls" className="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-[var(--font-hud)] text-sm font-bold tracking-wider text-cyan-300 uppercase">
                 <Keyboard className="h-4 w-4" />
