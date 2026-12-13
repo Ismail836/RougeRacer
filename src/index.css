@@ -7,6 +7,11 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
+:root {
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);
@@ -59,7 +64,7 @@
   );
 }
 
-/* Scanline overlay for game monitor */
+/* Scanline overlay */
 .scanlines {
   background: repeating-linear-gradient(
     to bottom,
@@ -68,4 +73,126 @@
     rgba(0, 0, 0, 0.18) 3px,
     rgba(0, 0, 0, 0.18) 4px
   );
+}
+
+/* Solid 3D depth card highlight */
+.card-3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 32px -12px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 240ms var(--ease-snappy),
+    border-color 220ms var(--ease-snappy),
+    box-shadow 240ms var(--ease-snappy);
+}
+
+.card-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(34, 211, 238, 0.18),
+    0 18px 40px -14px rgba(0, 0, 0, 0.85),
+    0 0 24px -8px rgba(34, 211, 238, 0.18);
+}
+
+/* Tactile button physics: anticipation lift + squash & stretch on press + spring follow-through */
+.btn-tactile {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms var(--ease-spring),
+    background-color 180ms var(--ease-snappy),
+    border-color 180ms var(--ease-snappy),
+    box-shadow 220ms var(--ease-snappy);
+}
+
+.btn-tactile:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.btn-tactile:active {
+  transform: translateY(1px) scale(0.96, 0.93);
+  transition-duration: 90ms;
+}
+
+/* Angled light-sweep secondary action on primary CTAs */
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  pointer-events: none;
+  transition: transform 520ms var(--ease-snappy);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(340%) skewX(-24deg);
+}
+
+/* Spring follow-through for stat progress bars */
+.bar-spring {
+  transition: width 520ms var(--ease-spring);
+}
+
+/* Pose-to-pose panel & modal animations */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 260ms var(--ease-snappy) both;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 260ms var(--ease-spring) both;
+}
+
+.animate-toast-pop {
+  animation: toastPop 300ms var(--ease-spring) both;
+}
+
+/* Postel's Law: respect reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Flag, Lock, Unlock, Crosshair, CloudRain, Mountain, Trees, Flame } from 'lucide-react';
 import { LEVELS } from '../data/gameData';
+import Reveal from './Reveal';
 
 const LEVEL_ICONS = {
   1: Mountain,
@@ -24,21 +25,23 @@ export default function LevelsSection() {
   return (
     <section id="levels" className="bg-tactical-grid relative border-b border-slate-800/80 bg-[#07090d] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
-            <Flag className="h-4 w-4" />
-            4-Stage Progression Campaign
+        <Reveal>
+          <div className="mb-10 max-w-2xl">
+            <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
+              <Flag className="h-4 w-4" />
+              4-Stage Progression Campaign
+            </div>
+            <h2 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
+              Campaign <span className="text-cyan-400">Levels</span>
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+              Progress linearly from mountain demolition runs to night-ops highway combat. Each stage escalates terrain hazards, weather conditions, and AI aggression.
+            </p>
           </div>
-          <h2 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-            Campaign <span className="text-cyan-400">Levels</span>
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Progress linearly from mountain demolition runs to night-ops highway combat. Each stage escalates terrain hazards, weather conditions, and AI aggression.
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Level Selector Tabs */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Level Selector Tabs (Fitts's Law: generous hit areas + tactile press) */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Campaign Levels">
           {LEVELS.map((lvl) => {
             const Icon = LEVEL_ICONS[lvl.id] || Flag;
             const isSelected = lvl.id === selectedId;
@@ -46,10 +49,12 @@ export default function LevelsSection() {
               <button
                 key={lvl.id}
                 type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setSelectedId(lvl.id)}
-                className={`hud-chamfer cursor-pointer border p-5 text-left transition ${
+                className={`hud-chamfer btn-tactile group min-h-[144px] cursor-pointer border p-5 text-left ${
                   isSelected
-                    ? 'border-cyan-400 bg-[#0e1522] shadow-[0_0_25px_rgba(34,211,238,0.15)]'
+                    ? 'border-cyan-400 bg-[#0e1522] shadow-[0_0_25px_rgba(34,211,238,0.18)]'
                     : 'border-slate-800 bg-[#0b0f17]/90 hover:border-slate-600'
                 }`}
               >
@@ -60,11 +65,15 @@ export default function LevelsSection() {
                   {lvl.id === 1 ? (
                     <Unlock className="h-4 w-4 text-emerald-400" />
                   ) : (
-                    <Lock className="h-4 w-4 text-slate-500" />
+                    <Lock className="h-4 w-4 text-slate-500 transition-colors group-hover:text-slate-300" />
                   )}
                 </div>
                 <div className="mt-4 flex items-center gap-2.5">
-                  <Icon className="h-5 w-5 text-cyan-400" />
+                  <Icon
+                    className={`h-5 w-5 text-cyan-400 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                      isSelected ? 'scale-115 -rotate-6' : 'group-hover:scale-110'
+                    }`}
+                  />
                   <h3 className="font-[var(--font-display)] text-lg font-bold text-white uppercase">{lvl.name}</h3>
                 </div>
                 <p className="mt-2 font-[var(--font-mono)] text-xs text-slate-400">
@@ -76,8 +85,12 @@ export default function LevelsSection() {
           })}
         </div>
 
-        {/* Active Level Tactical Briefing */}
-        <div className="mt-6 rounded-lg border border-slate-800 bg-[#0b1019]/95 p-6 sm:p-8">
+        {/* Active Level Tactical Briefing (Pose-to-pose transition on selection) */}
+        <div
+          key={active.id}
+          role="tabpanel"
+          className="animate-panel-enter card-3d mt-6 rounded-lg border border-slate-800 bg-[#0b1019]/95 p-6 sm:p-8"
+        >
           <div className="grid gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <div className="flex flex-wrap items-center gap-3">
