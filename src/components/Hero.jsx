@@ -27,7 +27,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-            Pilot the armored <span className="font-semibold text-white">SAT-1</span> across four treacherous terrains.
+            Pilot four armored <span className="font-semibold text-white">SAT-1 through SAT-4</span> combat vehicles across treacherous terrains.
             Outdrive opponents trained via <span className="text-cyan-300">Genetic Algorithms</span>, outthink real-time{' '}
             <span className="text-amber-300">Behavior Tree</span> combat AI, and obliterate roadblocks locally on your Windows PC — completely free.
           </p>
