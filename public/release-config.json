@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "platform": "Windows 10 / 11 (64-bit)",
   "engineVersion": "Unity 6000.0.70f1 LTS",
-  "releaseDate": "2026-12-11",
+  "releaseDate": "2026-12-13",
   "available": false,
   "fileName": "RogueRacers_Win64_v1.0.zip",
+  "exeName": "RogueRacers.exe",
   "fileSize": "TBD",
   "downloadUrl": "./downloads/RogueRacers_Win64_v1.0.zip",
   "releaseNotes": [

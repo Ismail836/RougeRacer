@@ -17,10 +17,12 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
 
   const isAvailable = Boolean(downloadReady || releaseConfig?.available);
   const fileName = releaseConfig?.fileName || 'RogueRacers_Win64_v1.0.zip';
+  const exeName = releaseConfig?.exeName || 'RogueRacers.exe';
   const fileSize = releaseConfig?.fileSize && releaseConfig.fileSize !== 'TBD' ? releaseConfig.fileSize : null;
   const version = releaseConfig?.version || '1.0.0';
-  const releaseDate = releaseConfig?.releaseDate || '2026-12-11';
+  const releaseDate = releaseConfig?.releaseDate || '2026-12-13';
   const downloadUrl = releaseConfig?.downloadUrl || './downloads/RogueRacers_Win64_v1.0.zip';
+  const isExternalUrl = /^https?:\/\//i.test(downloadUrl);
   const notes = releaseConfig?.releaseNotes || [
     'All 4 playable campaign levels (Time Race, Car Race, Car Combat, Final Race)',
     'Genetic Algorithm racing AI & Behavior Tree combat opponents',
@@ -109,7 +111,9 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                   {isAvailable ? (
                     <a
                       href={downloadUrl}
-                      download={fileName}
+                      download={isExternalUrl ? undefined : fileName}
+                      target={isExternalUrl ? '_blank' : undefined}
+                      rel={isExternalUrl ? 'noopener noreferrer' : undefined}
                       onClick={handleDownloadFeedback}
                       className="hud-chamfer btn-tactile btn-sheen inline-flex min-h-[48px] items-center gap-2.5 bg-cyan-400 px-7 py-3 font-[var(--font-hud)] text-sm font-extrabold tracking-wider text-slate-950 uppercase shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:bg-cyan-300"
                     >
@@ -126,7 +130,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                 {downloadStarted && (
                   <div className="animate-toast-pop mt-4 flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    <span>Download started! Once finished, extract the .zip and run RogueRacers.exe.</span>
+                    <span>Download started! Once finished, extract the .zip and run {exeName}.</span>
                   </div>
                 )}
               </div>
@@ -171,7 +175,8 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                     <div>
                       <div className="font-bold text-white">Launch &amp; Play Offline</div>
                       <p className="mt-0.5 text-slate-400">
-                        Run <span className="font-[var(--font-mono)] text-cyan-300">RogueRacers.exe</span>. Your race progress and upgrades save automatically on your PC.
+                        Run <span className="font-[var(--font-mono)] text-cyan-300">{exeName}</span>. If Windows SmartScreen appears, click{' '}
+                        <span className="text-slate-200">More info → Run anyway</span>.
                       </p>
                     </div>
                   </li>
