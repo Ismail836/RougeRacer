@@ -46,14 +46,14 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#07090d] text-slate-100">
-      <Navbar downloadReady={downloadReady} activeId={activeId} />
+    <div className="min-h-screen">
+      <Navbar activeId={activeId} />
       <main>
         <Hero />
-        <DownloadsSection releaseConfig={releaseConfig} downloadReady={downloadReady} />
         <LevelsSection />
-        <AISection />
         <GarageGallery />
+        <AISection />
+        <DownloadsSection releaseConfig={releaseConfig} downloadReady={downloadReady} />
       </main>
       <TeamFooter />
 
@@ -61,7 +61,7 @@ export default function App() {
         <a
           href="#top"
           aria-label="Back to top"
-          className="btn-tactile animate-toast-pop fixed right-5 bottom-5 z-40 inline-flex min-h-[46px] min-w-[46px] items-center justify-center rounded-full border border-cyan-400/50 bg-[#0b1019]/90 text-cyan-300 shadow-[0_10px_30px_rgba(0,0,0,0.7)] backdrop-blur-md hover:border-cyan-300 hover:bg-cyan-400 hover:text-slate-950"
+          className="icon-button back-to-top"
         >
           <ArrowUp className="h-5 w-5" />
         </a>
