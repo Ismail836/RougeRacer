@@ -29,7 +29,7 @@ export default function Navbar({ activeId }) {
     <header className="site-header">
       <div className="site-wrap header-inner">
         <a className="wordmark" href="#top" onClick={() => setOpen(false)} aria-label="Rogue Racers home">
-          <span className="race-mark" aria-hidden="true"><i /><i /><i /></span>
+          <img className="race-logo" src="./assets/rr-logo.jpg" alt="" />
           <span>Rogue <em>Racers</em></span>
         </a>
         <nav id="primary-navigation" className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Primary navigation">

@@ -56,7 +56,7 @@ export default function TeamFooter() {
             <img
               src="./assets/rr-logo.jpg"
               alt="Rogue Racers"
-              className="h-8 w-14 rounded border border-slate-800 object-cover"
+              className="race-logo"
             />
             <span className="font-[var(--font-mono)] text-xs text-slate-400">
               COMSATS University Islamabad, Abbottabad Campus — BS Software Engineering
