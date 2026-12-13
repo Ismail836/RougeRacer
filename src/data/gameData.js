@@ -79,12 +79,75 @@ export const CONTROLS = [
   { key: 'ESC / TAB', action: 'Pause Menu', detail: 'Audio, sensitivity & level restart' },
 ];
 
-export const VEHICLE_STATS = [
-  { label: 'Top Speed', base: 78, upgraded: 95, unit: 'km/h' },
-  { label: 'Acceleration', base: 70, upgraded: 90, unit: 'torque' },
-  { label: 'Armor & Hull', base: 65, upgraded: 92, unit: 'HP' },
-  { label: 'Turret Firepower', base: 74, upgraded: 98, unit: 'DMG' },
-  { label: 'Drift Handling', base: 72, upgraded: 89, unit: 'grip' },
+export const VEHICLES = [
+  {
+    id: 'sat-1',
+    shortName: 'SAT-1',
+    name: 'SAT-1 Obsidian',
+    classTag: 'Balanced',
+    chassisCode: 'CHASSIS: SAT-1 OBSIDIAN // DUAL ROOF TURRET',
+    image: './assets/vehicle-blueprint.jpg',
+    arsenal:
+      '360° mouse-tracked dual-barrel roof turret (CombatCarMouseGun), demolition cannon for Level 1 barriers, and lock-on bumper rockets.',
+    stats: [
+      { label: 'Top Speed', base: 78, upgraded: 95, unit: 'km/h' },
+      { label: 'Acceleration', base: 70, upgraded: 90, unit: 'torque' },
+      { label: 'Armor & Hull', base: 65, upgraded: 92, unit: 'HP' },
+      { label: 'Turret Firepower', base: 74, upgraded: 98, unit: 'DMG' },
+      { label: 'Drift Handling', base: 72, upgraded: 89, unit: 'grip' },
+    ],
+  },
+  {
+    id: 'sat-4',
+    shortName: 'SAT-4',
+    name: 'SAT-4 Interceptor',
+    classTag: 'Speed Spec',
+    chassisCode: 'CHASSIS: SAT-4 INTERCEPTOR // DOUBLE-HEAVY TURRET',
+    image: './assets/vehicle-sat4.jpg',
+    arsenal:
+      'Aerodynamic silver pursuit frame fitted with armored front plating, reinforced all-terrain tyres, and a double-heavy roof turret.',
+    stats: [
+      { label: 'Top Speed', base: 86, upgraded: 99, unit: 'km/h' },
+      { label: 'Acceleration', base: 82, upgraded: 96, unit: 'torque' },
+      { label: 'Armor & Hull', base: 68, upgraded: 88, unit: 'HP' },
+      { label: 'Turret Firepower', base: 78, upgraded: 94, unit: 'DMG' },
+      { label: 'Drift Handling', base: 76, upgraded: 92, unit: 'grip' },
+    ],
+  },
+  {
+    id: 'sat-5',
+    shortName: 'SAT-5',
+    name: 'SAT-5 Stealth',
+    classTag: 'Heavy Armor',
+    chassisCode: 'CHASSIS: SAT-5 STEALTH // TWIN PRECISION BARRELS',
+    image: './assets/vehicle-sat5.jpg',
+    arsenal:
+      'Faceted matte stealth armor with supercharged hood intake and high-caliber twin precision barrels engineered to breach heavy roadblocks.',
+    stats: [
+      { label: 'Top Speed', base: 72, upgraded: 89, unit: 'km/h' },
+      { label: 'Acceleration', base: 68, upgraded: 86, unit: 'torque' },
+      { label: 'Armor & Hull', base: 88, upgraded: 100, unit: 'HP' },
+      { label: 'Turret Firepower', base: 84, upgraded: 99, unit: 'DMG' },
+      { label: 'Drift Handling', base: 66, upgraded: 84, unit: 'grip' },
+    ],
+  },
+  {
+    id: 'sat-8',
+    shortName: 'SAT-8',
+    name: 'SAT-8 Camo',
+    classTag: 'Off-Road',
+    chassisCode: 'CHASSIS: SAT-8 CAMO // HEAVY CANNON',
+    image: './assets/vehicle-sat8.jpg',
+    arsenal:
+      'Tactical forest-camo chassis with front brush-bar bumper, high-traction mud tyres, and a stabilized heavy single-barrel cannon.',
+    stats: [
+      { label: 'Top Speed', base: 75, upgraded: 92, unit: 'km/h' },
+      { label: 'Acceleration', base: 80, upgraded: 95, unit: 'torque' },
+      { label: 'Armor & Hull', base: 76, upgraded: 94, unit: 'HP' },
+      { label: 'Turret Firepower', base: 80, upgraded: 96, unit: 'DMG' },
+      { label: 'Drift Handling', base: 85, upgraded: 98, unit: 'grip' },
+    ],
+  },
 ];
 
 export const OUTCOME_SCREENS = [

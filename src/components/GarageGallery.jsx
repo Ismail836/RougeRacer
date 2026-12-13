@@ -1,13 +1,33 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shield, Wrench, Image as ImageIcon, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { VEHICLE_STATS, OUTCOME_SCREENS } from '../data/gameData';
+import { VEHICLES, OUTCOME_SCREENS } from '../data/gameData';
 import Reveal from './Reveal';
 
 export default function GarageGallery() {
+  const [carIndex, setCarIndex] = useState(0);
   const [upgradedView, setUpgradedView] = useState(true);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const dragStartXRef = useRef(null);
 
+  const activeCar = VEHICLES[carIndex] || VEHICLES[0];
   const lightbox = lightboxIndex !== null ? OUTCOME_SCREENS[lightboxIndex] : null;
+
+  const prevCar = () => setCarIndex((prev) => (prev - 1 + VEHICLES.length) % VEHICLES.length);
+  const nextCar = () => setCarIndex((prev) => (prev + 1) % VEHICLES.length);
+
+  const handlePointerDown = (e) => {
+    dragStartXRef.current = e.clientX;
+  };
+
+  const handlePointerUp = (e) => {
+    if (dragStartXRef.current === null) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX < 0) nextCar();
+      else prevCar();
+    }
+  };
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -30,40 +50,123 @@ export default function GarageGallery() {
     <section id="garage" className="bg-tactical-grid border-b border-slate-800/80 bg-[#07090d] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="mb-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
-              <Wrench className="h-4 w-4" />
-              Vehicle Specs &amp; Interface Art
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
+                <Wrench className="h-4 w-4" />
+                Vehicle Specs &amp; Interface Art
+              </div>
+              <h2 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
+                Garage <span className="text-cyan-400">&amp; Armory</span>
+              </h2>
             </div>
-            <h2 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
-              Garage <span className="text-cyan-400">&amp; Armory</span>
-            </h2>
+
+            {/* Compact Model Switcher Pills */}
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Vehicle models">
+              {VEHICLES.map((car, idx) => {
+                const isSelected = idx === carIndex;
+                return (
+                  <button
+                    key={car.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setCarIndex(idx)}
+                    className={`btn-tactile min-h-[40px] cursor-pointer rounded border px-3.5 py-1.5 font-[var(--font-mono)] text-xs font-bold uppercase transition ${
+                      isSelected
+                        ? 'border-cyan-400 bg-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.3)]'
+                        : 'border-slate-700 bg-[#0b1019] text-slate-300 hover:border-cyan-400/50 hover:text-white'
+                    }`}
+                  >
+                    {car.shortName}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
-        {/* Vehicle Blueprint + Stats */}
+        {/* Vehicle Blueprint Carousel + Dynamic Stats */}
         <Reveal delay={60}>
           <div className="card-3d grid gap-8 rounded-lg border border-slate-800 bg-[#0b1019]/95 p-6 lg:grid-cols-12 lg:p-8">
-            <div className="lg:col-span-7">
-              <div className="overflow-hidden rounded border border-slate-700/80 bg-black">
+            <div className="flex flex-col justify-between lg:col-span-7">
+              <div
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={() => {
+                  dragStartXRef.current = null;
+                }}
+                className="group relative aspect-video cursor-grab overflow-hidden rounded border border-slate-700/80 bg-black select-none active:cursor-grabbing"
+              >
                 <img
-                  src="./assets/vehicle-blueprint.jpg"
-                  alt="Rogue Racers 3D Combat Vehicle Turnaround"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
+                  key={activeCar.id}
+                  src={activeCar.image}
+                  alt={`${activeCar.name} 3D Concept Turnaround`}
+                  draggable={false}
+                  className="animate-panel-enter h-full w-full object-cover"
                 />
+
+                {/* Top Model Badge */}
+                <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2">
+                  <span className="rounded border border-cyan-500/40 bg-slate-950/85 px-2.5 py-1 font-[var(--font-mono)] text-[11px] font-semibold text-cyan-300 backdrop-blur-sm">
+                    {activeCar.name}
+                  </span>
+                  <span className="rounded border border-amber-500/40 bg-slate-950/85 px-2 py-1 font-[var(--font-mono)] text-[10px] font-semibold text-amber-300 uppercase backdrop-blur-sm">
+                    {activeCar.classTag}
+                  </span>
+                </div>
+
+                {/* Prev / Next Carousel Buttons (Fitts's Law: 44x44px) */}
+                <button
+                  type="button"
+                  onClick={prevCar}
+                  aria-label="Previous vehicle model"
+                  className="btn-tactile absolute top-1/2 left-3 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-600/80 bg-slate-950/80 text-white backdrop-blur-sm hover:border-cyan-400 hover:bg-cyan-400 hover:text-slate-950"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextCar}
+                  aria-label="Next vehicle model"
+                  className="btn-tactile absolute top-1/2 right-3 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-600/80 bg-slate-950/80 text-white backdrop-blur-sm hover:border-cyan-400 hover:bg-cyan-400 hover:text-slate-950"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+
+                {/* Bottom Dots Indicator */}
+                <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/80 px-2.5 py-1.5 backdrop-blur-sm">
+                  {VEHICLES.map((car, idx) => (
+                    <button
+                      key={car.id}
+                      type="button"
+                      onClick={() => setCarIndex(idx)}
+                      aria-label={`Select ${car.name}`}
+                      className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                        idx === carIndex ? 'w-5 bg-cyan-400' : 'w-2 bg-slate-500 hover:bg-slate-300'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
-              <div className="mt-3 flex items-center justify-between font-[var(--font-mono)] text-xs text-slate-400">
-                <span>CHASSIS: COMBAT INTERCEPTOR // DUAL ROOF TURRET</span>
-                <span>SCRIPTABLEOBJECT DATA</span>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-[var(--font-mono)] text-xs text-slate-400">
+                <span>{activeCar.chassisCode}</span>
+                <span>SWIPE OR CLICK ARROWS ({carIndex + 1} / {VEHICLES.length})</span>
               </div>
             </div>
 
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-[var(--font-display)] text-xl font-bold text-white uppercase">
-                    Performance Matrix
-                  </h3>
+                  <div>
+                    <h3 className="font-[var(--font-display)] text-xl font-bold text-white uppercase">
+                      {activeCar.name}
+                    </h3>
+                    <div className="font-[var(--font-mono)] text-[11px] text-cyan-400 uppercase">
+                      Performance Matrix
+                    </div>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setUpgradedView((v) => !v)}
@@ -77,7 +180,7 @@ export default function GarageGallery() {
                 </p>
 
                 <div className="mt-6 space-y-4">
-                  {VEHICLE_STATS.map((stat) => {
+                  {activeCar.stats.map((stat) => {
                     const val = upgradedView ? stat.upgraded : stat.base;
                     return (
                       <div key={stat.label}>
@@ -110,9 +213,7 @@ export default function GarageGallery() {
                   <Shield className="h-4 w-4" />
                   Mounted Arsenal
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                  360° mouse-tracked dual-barrel roof turret (<span className="font-[var(--font-mono)] text-cyan-300">CombatCarMouseGun</span>), demolition cannon for Level 1 barriers, and lock-on bumper rockets for vehicle takedowns.
-                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">{activeCar.arsenal}</p>
               </div>
             </div>
           </div>
@@ -163,7 +264,7 @@ export default function GarageGallery() {
         </div>
       </div>
 
-      {/* Lightbox Modal (Postel's Law: Esc + Arrow keys + Backdrop click; Fitts's Law: 44x44 controls) */}
+      {/* Lightbox Modal */}
       {lightbox && (
         <div
           role="dialog"
