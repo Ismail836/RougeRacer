@@ -38,7 +38,7 @@ export default function Hero() {
               className="hud-chamfer btn-tactile btn-sheen inline-flex min-h-[52px] items-center gap-2.5 bg-cyan-400 px-8 py-3.5 font-[var(--font-hud)] text-base font-extrabold tracking-wider text-slate-950 uppercase shadow-[0_0_28px_rgba(34,211,238,0.38)] hover:bg-cyan-300"
             >
               <Download className="h-5 w-5" />
-              Download Free (.ZIP)
+              Download Free Build
             </a>
             <a
               href="#levels"

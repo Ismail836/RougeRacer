@@ -16,8 +16,9 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
   const [downloadStarted, setDownloadStarted] = useState(false);
 
   const isAvailable = Boolean(downloadReady || releaseConfig?.available);
-  const fileName = releaseConfig?.fileName || 'RogueRacers_Win64_v1.0.zip';
-  const exeName = releaseConfig?.exeName || 'RogueRacers.exe';
+  const fileName = releaseConfig?.fileName || 'Rouge.Racer.rar';
+  const exeName = releaseConfig?.exeName || 'ROGUE-RACERS.exe';
+  const archiveExt = fileName.toLowerCase().endsWith('.rar') ? 'RAR' : 'ZIP';
   const fileSize = releaseConfig?.fileSize && releaseConfig.fileSize !== 'TBD' ? releaseConfig.fileSize : null;
   const version = releaseConfig?.version || '1.0.0';
   const releaseDate = releaseConfig?.releaseDate || '2026-12-13';
@@ -47,7 +48,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
               Download <span className="text-cyan-400">Rogue Racers</span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-              Download the free standalone Windows build as a single <code className="text-slate-200">.zip</code> archive, extract it on your PC, and play offline — no launcher, account, or internet connection required.
+              Download the free standalone Windows build as a compressed <code className="text-slate-200">.{archiveExt.toLowerCase()}</code> archive, extract it on your PC, and play offline — no launcher, account, or internet connection required.
             </p>
           </div>
         </Reveal>
@@ -67,7 +68,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                         Windows 10 / 11 PC Build
                       </h3>
                       <p className="font-[var(--font-mono)] text-xs text-slate-400">
-                        Portable .ZIP Archive • 64-bit • v{version}
+                        Portable .{archiveExt} Archive • 64-bit • v{version}
                       </p>
                     </div>
                   </div>
@@ -118,7 +119,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                       className="hud-chamfer btn-tactile btn-sheen inline-flex min-h-[48px] items-center gap-2.5 bg-cyan-400 px-7 py-3 font-[var(--font-hud)] text-sm font-extrabold tracking-wider text-slate-950 uppercase shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:bg-cyan-300"
                     >
                       <Download className="h-4 w-4" />
-                      Download Free (.ZIP)
+                      Download Free (.{archiveExt})
                     </a>
                   ) : (
                     <span className="inline-flex min-h-[48px] items-center gap-2 rounded border border-slate-700 bg-slate-900 px-5 py-3 font-[var(--font-hud)] text-xs font-bold tracking-wider text-slate-400 uppercase">
@@ -130,7 +131,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                 {downloadStarted && (
                   <div className="animate-toast-pop mt-4 flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    <span>Download started! Once finished, extract the .zip and run {exeName}.</span>
+                    <span>Download started! Once finished, extract the .{archiveExt.toLowerCase()} archive and run {exeName}.</span>
                   </div>
                 )}
               </div>
@@ -151,7 +152,7 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                       1
                     </span>
                     <div>
-                      <div className="font-bold text-white">Download the Free .ZIP Build</div>
+                      <div className="font-bold text-white">Download the Free .{archiveExt} Build</div>
                       <p className="mt-0.5 text-slate-400">
                         Click the download button to save <span className="font-[var(--font-mono)] text-slate-200">{fileName}</span> to your PC.
                       </p>
@@ -164,7 +165,15 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
                     <div>
                       <div className="font-bold text-white">Extract All Files</div>
                       <p className="mt-0.5 text-slate-400">
-                        Right-click the <code className="text-slate-200">.zip</code> archive → <span className="text-slate-200">Extract All...</span> into any folder on your drive.
+                        {archiveExt === 'RAR' ? (
+                          <>
+                            Extract <code className="text-slate-200">.rar</code> using <span className="text-slate-200">WinRAR, 7-Zip, or Windows 11 Extract All</span> into a folder.
+                          </>
+                        ) : (
+                          <>
+                            Right-click the <code className="text-slate-200">.zip</code> archive → <span className="text-slate-200">Extract All...</span> into any folder on your drive.
+                          </>
+                        )}
                       </p>
                     </div>
                   </li>

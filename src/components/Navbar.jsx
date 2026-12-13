@@ -113,7 +113,7 @@ export default function Navbar({ downloadReady, activeId }) {
               className="btn-tactile mt-2 inline-flex min-h-[48px] items-center justify-center gap-2 bg-cyan-400 px-4 py-3 font-[var(--font-hud)] text-sm font-extrabold tracking-wider text-slate-950 uppercase"
             >
               <Download className="h-4 w-4" />
-              Download Free (.ZIP)
+              Download Free Build
             </a>
           </div>
         </div>
