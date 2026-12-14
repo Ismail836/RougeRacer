@@ -1,13 +1,28 @@
 import { useState } from 'react';
-import { GraduationCap, Users } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, Users } from 'lucide-react';
 import { TEAM_MEMBERS } from '../data/gameData';
 import Reveal from './Reveal';
 
 function TeamMemberCard({ member }) {
   const [imgError, setImgError] = useState(false);
+  const hasPortfolio = Boolean(member.portfolioUrl && member.portfolioUrl.trim());
+  const Wrapper = hasPortfolio ? 'a' : 'div';
+  const wrapperProps = hasPortfolio
+    ? {
+        href: member.portfolioUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': `Visit ${member.name}'s portfolio website`,
+      }
+    : {};
 
   return (
-    <div className="card-3d group relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0b1019]/95 p-6 hover:border-cyan-500/45">
+    <Wrapper
+      {...wrapperProps}
+      className={`card-3d group relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0b1019]/95 p-6 hover:border-cyan-500/45 ${
+        hasPortfolio ? 'btn-tactile cursor-pointer' : ''
+      }`}
+    >
       {/* Subtle top accent highlight */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cyan-400/70 via-cyan-500/20 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -20,7 +35,7 @@ function TeamMemberCard({ member }) {
               alt={member.name}
               loading="lazy"
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover object-top transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+              className={`h-full w-full object-cover ${member.avatarPosition || 'object-top'} transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 font-[var(--font-display)] text-lg font-bold text-cyan-300">
@@ -29,7 +44,7 @@ function TeamMemberCard({ member }) {
           )}
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="inline-block rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-medium text-cyan-300">
             {member.reg}
           </div>
@@ -51,7 +66,16 @@ function TeamMemberCard({ member }) {
           </li>
         ))}
       </ul>
-    </div>
+
+      {hasPortfolio && (
+        <div className="mt-4 flex items-center justify-end border-t border-slate-800/70 pt-3 font-[var(--font-mono)] text-[11px] font-semibold text-cyan-300">
+          <span className="inline-flex items-center gap-1 transition-colors group-hover:text-cyan-200">
+            View Portfolio
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
+      )}
+    </Wrapper>
   );
 }
 

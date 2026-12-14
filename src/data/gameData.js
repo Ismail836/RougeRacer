@@ -227,6 +227,8 @@ export const TEAM_MEMBERS = [
     role: 'AI & Combat Systems',
     initials: 'MH',
     avatar: './assets/team-masood.jpg',
+    avatarPosition: 'object-[50%_35%]',
+    portfolioUrl: '',
     modules: [
       'Adaptive Opponent AI (Genetic Algorithm & Behavior Trees)',
       'Vehicle Combat, Projectiles, Rockets & Damage Mechanics',
@@ -239,6 +241,8 @@ export const TEAM_MEMBERS = [
     role: 'Core Gameplay, Physics & Web Portal',
     initials: 'MI',
     avatar: './assets/team-ismail.jpg',
+    avatarPosition: 'object-top',
+    portfolioUrl: '',
     modules: [
       'Core Race Flow, Countdown, Checkpoints & Ranking Logic',
       'Player Vehicle Physics, Drift Handling & Turret Controls',
@@ -251,6 +255,8 @@ export const TEAM_MEMBERS = [
     role: 'UI/HUD, Visuals & Documentation',
     initials: 'HR',
     avatar: './assets/team-hammad.jpg',
+    avatarPosition: 'object-top',
+    portfolioUrl: '',
     modules: [
       'Project Documentation (Scope Proposal, SRS & SDD)',
       'Menus, Garage Interface & Real-Time In-Race HUD',
