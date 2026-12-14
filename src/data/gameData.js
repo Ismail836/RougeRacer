@@ -225,6 +225,8 @@ export const TEAM_MEMBERS = [
     name: 'Muhammad Masood Hussain',
     reg: 'CIIT/SP23-BSE-119/ATD',
     role: 'AI & Combat Systems',
+    initials: 'MH',
+    avatar: './assets/team-masood.jpg',
     modules: [
       'Adaptive Opponent AI (Genetic Algorithm & Behavior Trees)',
       'Vehicle Combat, Projectiles, Rockets & Damage Mechanics',
@@ -235,6 +237,8 @@ export const TEAM_MEMBERS = [
     name: 'Muhammad Ismail',
     reg: 'CIIT/SP23-BSE-145/ATD',
     role: 'Core Gameplay, Physics & Web Portal',
+    initials: 'MI',
+    avatar: './assets/team-ismail.jpg',
     modules: [
       'Core Race Flow, Countdown, Checkpoints & Ranking Logic',
       'Player Vehicle Physics, Drift Handling & Turret Controls',
@@ -245,6 +249,8 @@ export const TEAM_MEMBERS = [
     name: 'Syed Hammad Raza',
     reg: 'CIIT/SP23-BSE-089/ATD',
     role: 'UI/HUD, Visuals & Documentation',
+    initials: 'HR',
+    avatar: './assets/team-hammad.jpg',
     modules: [
       'Project Documentation (Scope Proposal, SRS & SDD)',
       'Menus, Garage Interface & Real-Time In-Race HUD',

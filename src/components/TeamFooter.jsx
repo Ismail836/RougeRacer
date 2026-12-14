@@ -1,10 +1,63 @@
+import { useState } from 'react';
 import { GraduationCap, Users } from 'lucide-react';
 import { TEAM_MEMBERS } from '../data/gameData';
 import Reveal from './Reveal';
 
+function TeamMemberCard({ member }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className="card-3d group relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-800 bg-[#0b1019]/95 p-6 hover:border-cyan-500/45">
+      {/* Subtle top accent highlight */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cyan-400/70 via-cyan-500/20 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
+
+      {/* Structured Portrait + Identity Header */}
+      <div className="flex items-center gap-4">
+        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-cyan-500/35 bg-slate-950 ring-2 ring-cyan-500/15 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-cyan-400 group-hover:ring-cyan-400/35">
+          {!imgError && member.avatar ? (
+            <img
+              src={member.avatar}
+              alt={member.name}
+              loading="lazy"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover object-top transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 font-[var(--font-display)] text-lg font-bold text-cyan-300">
+              {member.initials}
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <div className="inline-block rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-medium text-cyan-300">
+            {member.reg}
+          </div>
+          <h3 className="mt-1.5 font-[var(--font-display)] text-base leading-snug font-bold text-white sm:text-lg">
+            {member.name}
+          </h3>
+          <div className="mt-0.5 font-[var(--font-hud)] text-xs font-bold tracking-wider text-amber-300 uppercase sm:text-sm">
+            {member.role}
+          </div>
+        </div>
+      </div>
+
+      {/* Contributions List */}
+      <ul className="mt-5 flex-1 space-y-2 border-t border-slate-800/90 pt-4 text-xs leading-relaxed text-slate-300">
+        {member.modules.map((mod) => (
+          <li key={mod} className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/80" />
+            <span>{mod}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function TeamFooter() {
   return (
-    <footer id="team" className="site-secondary team-section">
+    <footer id="team" className="bg-[#06080c] py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -35,18 +88,7 @@ export default function TeamFooter() {
         <div className="grid gap-5 md:grid-cols-3">
           {TEAM_MEMBERS.map((member, idx) => (
             <Reveal key={member.reg} delay={idx * 60}>
-              <div className="card-3d h-full rounded-lg border border-slate-800 bg-[#0b1019]/90 p-5 hover:border-cyan-500/40">
-                <div className="font-[var(--font-mono)] text-[11px] text-cyan-400">{member.reg}</div>
-                <h3 className="mt-1 font-[var(--font-display)] text-lg font-bold text-white">{member.name}</h3>
-                <div className="mt-0.5 font-[var(--font-hud)] text-sm font-semibold text-amber-300 uppercase">
-                  {member.role}
-                </div>
-                <ul className="mt-4 space-y-1.5 border-t border-slate-800 pt-3 text-xs text-slate-400">
-                  {member.modules.map((mod) => (
-                    <li key={mod}>• {mod}</li>
-                  ))}
-                </ul>
-              </div>
+              <TeamMemberCard member={member} />
             </Reveal>
           ))}
         </div>
@@ -56,10 +98,10 @@ export default function TeamFooter() {
             <img
               src="./assets/rr-logo.jpg"
               alt="Rogue Racers"
-              className="race-logo"
+              className="h-8 w-14 rounded border border-slate-800 object-cover"
             />
             <span className="font-[var(--font-mono)] text-xs text-slate-400">
-              COMSATS University Islamabad, Abbottabad Campus — BS Software Engineering
+              COMSATS University Islamabad, Abbottabad Campus — BS Computer Science
             </span>
           </div>
           <span className="font-[var(--font-mono)] text-xs text-slate-500">
