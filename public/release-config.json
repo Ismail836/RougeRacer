@@ -2,7 +2,7 @@
   "productName": "Rogue Racers",
   "version": "1.0.0",
   "platform": "Windows 10 / 11 (64-bit)",
-  "engineVersion": "Unity 6000.0.70f1 LTS",
+  "engineVersion": "Unity 6000.0.70f1",
   "releaseDate": "2026-12-13",
   "available": true,
   "fileName": "Rouge.Racer.rar",
@@ -10,8 +10,8 @@
   "fileSize": "550 MB",
   "downloadUrl": "https://github.com/Ismail836/RougeRacer/releases/download/v1.0.0/Rouge.Racer.rar",
   "releaseNotes": [
-    "All 4 playable campaign levels (Time Race, Car Race, Car Combat, Final Race)",
-    "Genetic Algorithm racing AI & Behavior Tree combat opponents",
-    "Offline single-player progression & garage upgrade system"
+    "4 campaign stages: Time Race, Car Race, Car Combat & Final Race",
+    "Genetic Algorithm neural driving & 3-state Combat FSM opponents",
+    "7-car garage selection, local saved progression & standalone Windows build"
   ]
 }

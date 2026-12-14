@@ -31,10 +31,10 @@ export default function GarageGallery() {
   return (
     <section id="garage" className="race-section garage">
       <div className="site-wrap">
-        <Reveal className="section-heading">
+          <Reveal className="section-heading">
           <p className="eyebrow"><Wrench size={15} /> Garage</p>
           <h2>Choose your <em>vehicle</em></h2>
-          <p>Browse four combat vehicles and compare stock performance with max upgrades.</p>
+          <p>Preview 4 featured SAT-series chassis from the 7-car garage and compare stock stats with upgrades.</p>
         </Reveal>
 
         <Reveal className="garage-layout" delay={80}>
@@ -49,7 +49,7 @@ export default function GarageGallery() {
               onPointerUp={handleSwipe}
               onPointerCancel={() => { dragStart.current = null; }}
             >
-              <img key={activeCar.id} src={activeCar.image} alt={activeCar.name} loading="lazy" draggable={false} />
+              <img key={activeCar.id} src={activeCar.image} alt={activeCar.name} draggable={false} />
               <div className="vehicle-photo-label"><span>{activeCar.classTag}</span><strong>{activeCar.shortName}</strong></div>
               <div className="garage-arrows">
                 <button type="button" className="icon-button" onClick={() => stepCar(-1)} aria-label="Previous vehicle"><ChevronLeft size={20} /></button>
@@ -97,7 +97,7 @@ export default function GarageGallery() {
                 setScreenIndex(index);
                 dialogRef.current.showModal();
               }}>
-                <img src={item.image} alt="" loading="lazy" />
+                <img src={item.image} alt={item.title} />
                 <span><strong>{item.title}</strong><ArrowUpRight size={18} /></span>
                 <small>{item.description}</small>
               </button>
@@ -129,7 +129,7 @@ export default function GarageGallery() {
               <button type="button" className="icon-button" onClick={() => dialogRef.current.close()} aria-label="Close preview" autoFocus><X size={19} /></button>
             </div>
           </div>
-          <img key={screen.id} src={screen.image} alt={screen.title} loading="lazy" />
+          <img key={screen.id} src={screen.image} alt={screen.title} />
         </div>
       </dialog>
     </section>

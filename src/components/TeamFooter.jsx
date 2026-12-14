@@ -33,7 +33,6 @@ function TeamMemberCard({ member }) {
             <img
               src={member.avatar}
               alt={member.name}
-              loading="lazy"
               onError={() => setImgError(true)}
               className={`h-full w-full object-cover ${member.avatarPosition || 'object-top'} transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
             />
@@ -81,7 +80,7 @@ function TeamMemberCard({ member }) {
 
 export default function TeamFooter() {
   return (
-    <footer id="team" className="bg-[#06080c] py-16">
+    <footer id="team" className="team-section py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -102,7 +101,7 @@ export default function TeamFooter() {
                   Project Supervisor
                 </div>
                 <div className="font-[var(--font-hud)] text-sm font-bold text-white">
-                  Dr. Muhammad Ibtisam Gul
+                  Dr. Ibtisam Gul
                 </div>
               </div>
             </div>

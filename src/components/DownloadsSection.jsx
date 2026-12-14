@@ -25,9 +25,9 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
   const downloadUrl = releaseConfig?.downloadUrl || './downloads/RogueRacers_Win64_v1.0.zip';
   const isExternalUrl = /^https?:\/\//i.test(downloadUrl);
   const notes = releaseConfig?.releaseNotes || [
-    'All 4 playable campaign levels (Time Race, Car Race, Car Combat, Final Race)',
-    'Genetic Algorithm racing AI & Behavior Tree combat opponents',
-    'Offline single-player progression & garage upgrade system',
+    '4 campaign stages: Time Race, Car Race, Car Combat & Final Race',
+    'Genetic Algorithm neural driving & 3-state Combat FSM opponents',
+    '7-car garage selection, local saved progression & standalone Windows build',
   ];
 
   const handleDownloadFeedback = () => {
