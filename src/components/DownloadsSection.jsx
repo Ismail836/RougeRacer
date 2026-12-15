@@ -16,14 +16,14 @@ export default function DownloadsSection({ releaseConfig, downloadReady }) {
   const [downloadStarted, setDownloadStarted] = useState(false);
 
   const isAvailable = Boolean(downloadReady || releaseConfig?.available);
-  const fileName = releaseConfig?.fileName || 'BUILD.zip';
+  const fileName = releaseConfig?.fileName || 'Rogue-Racers.zip';
   const exeName = releaseConfig?.exeName || 'ROGUE-RACERS.exe';
   const archiveExt = fileName.toLowerCase().endsWith('.rar') ? 'RAR' : 'ZIP';
   const fileSize = releaseConfig?.fileSize && releaseConfig.fileSize !== 'TBD' ? releaseConfig.fileSize : null;
   const version = releaseConfig?.version || '1.0.0';
-  const releaseDate = releaseConfig?.releaseDate || '2026-12-14';
+  const releaseDate = releaseConfig?.releaseDate || '2026-12-15';
   const downloadUrl =
-    releaseConfig?.downloadUrl || 'https://github.com/Ismail836/RougeRacer/releases/download/v1.0.0/BUILD.zip';
+    releaseConfig?.downloadUrl || 'https://github.com/Ismail836/RougeRacer/releases/download/v1.0.0/Rogue-Racers.zip';
   const isExternalUrl = /^https?:\/\//i.test(downloadUrl);
   const notes = releaseConfig?.releaseNotes || [
     '4 campaign stages: Time Race, Car Race, Car Combat & Final Race',
