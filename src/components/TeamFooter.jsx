@@ -1,7 +1,64 @@
 import { useState } from 'react';
 import { ArrowUpRight, GraduationCap, Users } from 'lucide-react';
-import { TEAM_MEMBERS } from '../data/gameData';
+import { SUPERVISOR, TEAM_MEMBERS } from '../data/gameData';
 import Reveal from './Reveal';
+
+function SupervisorCard({ supervisor }) {
+  const [imgError, setImgError] = useState(false);
+  const hasPortfolio = Boolean(supervisor.portfolioUrl && supervisor.portfolioUrl.trim());
+  const Wrapper = hasPortfolio ? 'a' : 'div';
+  const wrapperProps = hasPortfolio
+    ? {
+        href: supervisor.portfolioUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': `Visit ${supervisor.name}'s profile`,
+      }
+    : {};
+
+  return (
+    <Wrapper
+      {...wrapperProps}
+      className={`card-3d group relative flex items-center gap-4 overflow-hidden rounded-lg border border-slate-800 bg-[#0b1019]/95 px-4 py-3 hover:border-amber-400/50 ${
+        hasPortfolio ? 'btn-tactile cursor-pointer' : ''
+      }`}
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-amber-400/75 via-amber-500/20 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
+
+      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-amber-400/40 bg-slate-950 ring-2 ring-amber-400/15 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-amber-300 group-hover:ring-amber-400/35">
+        {!imgError && supervisor.avatar ? (
+          <img
+            src={supervisor.avatar}
+            alt={supervisor.name}
+            onError={() => setImgError(true)}
+            className={`h-full w-full object-cover ${supervisor.avatarPosition || 'object-top'} transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 text-amber-400">
+            <GraduationCap className="h-6 w-6" />
+          </div>
+        )}
+      </div>
+
+      <div className="min-w-0">
+        <div className="inline-flex items-center gap-1 rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-medium tracking-wider text-amber-300 uppercase">
+          <GraduationCap className="h-3 w-3" />
+          {supervisor.title}
+        </div>
+        <div className="mt-1 font-[var(--font-display)] text-base font-bold text-white sm:text-lg">
+          {supervisor.name}
+        </div>
+        <div className="font-[var(--font-mono)] text-[11px] text-slate-400">
+          {supervisor.department}
+        </div>
+      </div>
+
+      {hasPortfolio && (
+        <ArrowUpRight className="ml-2 h-4 w-4 shrink-0 text-amber-300 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      )}
+    </Wrapper>
+  );
+}
 
 function TeamMemberCard({ member }) {
   const [imgError, setImgError] = useState(false);
@@ -83,7 +140,7 @@ export default function TeamFooter() {
     <footer id="team" className="team-section py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="inline-flex items-center gap-2 font-[var(--font-mono)] text-xs font-semibold tracking-widest text-cyan-400 uppercase">
                 <Users className="h-4 w-4" />
@@ -94,17 +151,7 @@ export default function TeamFooter() {
               </h2>
             </div>
 
-            <div className="card-3d flex items-center gap-3 rounded border border-slate-800 bg-[#0b1019] px-4 py-2.5">
-              <GraduationCap className="h-5 w-5 text-amber-400" />
-              <div>
-                <div className="font-[var(--font-mono)] text-[10px] uppercase tracking-wider text-slate-400">
-                  Project Supervisor
-                </div>
-                <div className="font-[var(--font-hud)] text-sm font-bold text-white">
-                  Dr. Ibtisam Gul
-                </div>
-              </div>
-            </div>
+            <SupervisorCard supervisor={SUPERVISOR} />
           </div>
         </Reveal>
 

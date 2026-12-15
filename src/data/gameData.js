@@ -216,6 +216,15 @@ export const ONION_LAYERS = [
   { layer: 'Presentation', detail: 'Main menu, 7-car garage, HUD & result screens' },
 ];
 
+export const SUPERVISOR = {
+  name: 'Dr. Ibtisam Gul',
+  title: 'Project Supervisor',
+  department: 'Dept. of Computer Science • CUI Abbottabad',
+  avatar: './assets/supervisor-ibtisam.jpg',
+  avatarPosition: 'object-top',
+  portfolioUrl: '',
+};
+
 export const TEAM_MEMBERS = [
   {
     name: 'M. Masood Hussain',
